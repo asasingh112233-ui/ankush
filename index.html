@@ -17,6 +17,10 @@ html.dark{
   --bg:#131210; --bg2:#1a1916; --ink:#f0ede6; --muted:#a29b8f; --line:#2c2a25; --line2:#232119;
   --accent:#7a9bff; --accent-ink:#8fabff; --card:#1a1916; --tile:#211f1b;
 }
+html.dark body::before{opacity:.2}
+html.dark .nav{box-shadow:none}
+html.dark .bevel{background:linear-gradient(180deg,#4a7bff,#2e51bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #22409f,0 5px 14px rgba(0,0,0,.5)}
+html.dark .member,html.dark .demo,html.dark .ghchart{box-shadow:none}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -45,39 +49,41 @@ main{position:relative;z-index:1}
 .column{max-width:768px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);background:transparent}
 @media(max-width:800px){.column{border-left:none;border-right:none}}
 section{border-top:1px solid var(--line);padding:0}
-.inner{padding:26px 27px}
+.inner{padding:32px 28px}
 
 /* ---------- hero ---------- */
 .hero-canvas{display:block;width:100%;height:340px}
-.hero{padding:20px 27px 30px}
+.hero{padding:24px 28px 40px}
 .hero .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hero h1{font-size:26px;font-weight:500;margin:0;letter-spacing:-.01em}
+.hero h1{font-size:32px;font-weight:550;margin:0;letter-spacing:-.015em}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
-.hero .headline{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:16px 0 10px}
+.hero .headline{font-size:40px;font-weight:650;letter-spacing:-.03em;line-height:1.08;margin:20px 0 12px}
 .hero p.sub{color:var(--muted);margin:0;max-width:58ch}
 .hero p.sub u{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--muted)}
 
 /* ---------- section headings ---------- */
-h2.section{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0}
-h2.serif-h{font-family:'Instrument Serif',serif;font-style:italic;font-weight:500;font-size:25px;line-height:1.15;margin:0}
+h2.section{font-family:'Instrument Serif',serif;font-style:italic;font-weight:500;font-size:30px;line-height:1.1;letter-spacing:0;margin:0}
+h2.serif-h{font-family:'Instrument Serif',serif;font-style:italic;font-weight:500;font-size:28px;line-height:1.15;margin:0}
 
 /* ---------- work ---------- */
-.folder{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
+.folder{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
 .folder .yr{font-family:'Instrument Serif',serif;font-size:20px;background:var(--tile);border:1px solid var(--line);border-radius:6px;padding:0 8px;line-height:1.5}
-.workrow{display:flex;align-items:flex-start;gap:8px;padding:11px 8px;margin:0 -8px;border-radius:10px;transition:background .15s;position:relative}
+.workrow{display:flex;align-items:flex-start;gap:8px;padding:12px 8px;margin:0 -8px;border-radius:10px;transition:background .15s;position:relative}
 .workrow:hover{background:var(--tile)}
 .workrow .nm{font-weight:500}
 .workrow .ds{color:var(--muted);margin-left:12px}
 .workrow .arr{position:absolute;right:8px;top:10px;color:var(--muted);opacity:.45;transition:.2s;font-size:14px}
 .workrow:hover .arr{opacity:1;color:var(--accent);transform:translate(2px,-2px)}
-.workrow .soon{font-size:11px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:0 7px;margin-left:8px;vertical-align:2px}
+.workrow::after{content:"";position:absolute;left:8px;right:28px;bottom:3px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.workrow:hover::after{transform:scaleX(1)}
+.workrow .soon{font-size:10.5px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:0 7px;margin-left:8px;vertical-align:2px}
 
 /* ---------- socials ---------- */
 .socials{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.scell{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line2);border-left:1px solid var(--line2);transition:background .15s}
+.scell{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line2);border-left:1px solid var(--line2);transition:background .15s,transform .15s}
 .scell:nth-child(1),.scell:nth-child(2){border-top:none}
 .scell:nth-child(odd){border-left:none}
-.scell:hover{background:var(--tile)}
+.scell:hover{background:var(--tile);transform:translateY(-2px)}
 .scell .ic{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;background:var(--bg)}
 .scell .lb{font-weight:500;font-size:13.5px}
 .scell .hd{font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--muted)}
@@ -101,11 +107,11 @@ h2.serif-h{font-family:'Instrument Serif',serif;font-style:italic;font-weight:50
 .demo .t{font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
 .pill{font-family:'Geist Mono',monospace;font-size:10.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line)}
-.pill.ok{color:#166534;border-color:#86dfa8;background:color-mix(in srgb,#22c55e 12%,transparent)}
+.pill.ok{color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .pill.warn{color:#9a4207;border-color:#ecc069;background:color-mix(in srgb,#f59e0b 12%,transparent)}
-html.dark .pill.ok{color:#4ade80}html.dark .pill.warn{color:#fbbf24}
+html.dark .pill.warn{color:#fbbf24}
 .bar{height:8px;border-radius:999px;background:var(--tile);border:1px solid var(--line);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#67b3ff);border-radius:999px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .bevel{min-height:40px;appearance:none;border:0;cursor:pointer;font-weight:600;font-size:13px;color:#fff;background:linear-gradient(180deg,#3a6cf0,#2748b8);border-radius:10px;padding:9px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 #1d3a94,0 5px 12px rgba(47,95,224,.35);transition:.15s}
 .bevel:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 #1d3a94,0 2px 6px rgba(47,95,224,.3)}
 .bevel[disabled]{opacity:.7;cursor:wait}
@@ -122,7 +128,7 @@ html.dark .pill.ok{color:#4ade80}html.dark .pill.warn{color:#fbbf24}
 .codebox pre{margin:0;padding:10px 12px;font-family:'Geist Mono',monospace;font-size:11px;line-height:1.6;color:var(--ink);overflow-x:auto}
 
 /* ---------- stack ---------- */
-.stackrow{display:grid;grid-template-columns:34px 110px 1fr;gap:10px;align-items:center;padding:13px 0;border-bottom:1px dotted var(--line)}
+.stackrow{display:grid;grid-template-columns:34px 110px 1fr;gap:10px;align-items:center;padding:16px 0;border-bottom:1px dotted var(--line)}
 .stackrow:last-child{border-bottom:none}
 .stackrow .n{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted)}
 .stackrow .c{font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--muted)}
@@ -132,7 +138,13 @@ html.dark .pill.ok{color:#4ade80}html.dark .pill.warn{color:#fbbf24}
 
 /* ---------- insights ---------- */
 .ghchart{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
-.ghchart img{width:100%;display:block;filter:contrast(1.05)}
+.ghchart .gt{font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.ghgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;margin-top:12px}
+.ghgrid i{aspect-ratio:1;border-radius:2px;background:var(--line2)}
+.ghgrid i[data-s="1"]{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.ghgrid i[data-s="2"]{background:color-mix(in srgb,var(--accent) 60%,transparent)}
+.ghgrid i[data-s="3"]{background:color-mix(in srgb,var(--accent) 80%,transparent)}
+.ghgrid i[data-s="4"]{background:var(--accent)}
 .legend{display:flex;justify-content:center;gap:14px;font-size:11px;color:var(--muted);margin-top:10px}
 .legend .sq{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:4px}
 
@@ -144,7 +156,7 @@ html.dark .pill.ok{color:#4ade80}html.dark .pill.warn{color:#fbbf24}
 .member .rl{font-size:11px;color:var(--muted)}
 
 /* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:26px 27px 40px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:32px 28px 48px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 footer .sig{font-family:'Instrument Serif',serif;font-style:italic;font-size:17px}
 footer .mut{color:var(--muted);font-size:12px}
 
@@ -157,10 +169,34 @@ footer .mut{color:var(--muted);font-size:12px}
 .a3{right:-190px;top:120px;transform:rotate(2deg)}
 .a4{left:-200px;top:20px;transform:rotate(-3deg);text-align:right}
 
+.mascot{position:absolute;right:26px;top:-16px;width:96px;color:var(--ink);z-index:2}
+.mascot svg{display:block;width:100%;height:auto}
+.mascot .bob{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-7px)}}
+@media (prefers-reduced-motion: reduce){.mascot .bob{animation:none}}
+.spark{position:absolute;color:var(--muted);opacity:.75;pointer-events:none}
+.spark svg{display:block}
+
+@media(max-width:430px){
+  .hero-canvas{height:250px}
+  .hero h1{font-size:24px}
+  .hero .headline{font-size:30px}
+  h2.serif-h{font-size:24px}
+  .inner{padding:24px 20px}
+  .hero{padding:16px 20px 30px}
+  .demo-strip{grid-template-columns:1fr}
+  .socials{grid-template-columns:1fr}
+  .scell:nth-child(n+2){border-top:1px solid var(--line2)}
+  .ticker .v{font-size:13px}
+  .ticker div{padding:7px 2px}
+  .mascot{width:64px;right:14px;top:-8px}
+}
+
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
+.nav a.tab:active,.iconbtn:active,.chip:active,.scell:active,.workrow:active,.member:active{transform:scale(.97) translateY(1px)}
 ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
 </style>
 </head>
@@ -187,20 +223,34 @@ footer .mut{color:var(--muted);font-size:12px}
 
   <section style="border-top:none">
     <canvas id="pixelArt" class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero">
+    <div class="hero" style="position:relative">
       <div class="row">
         <h1>Ankush Kumar Singh <span aria-hidden="true">👋</span></h1>
         <span class="badge"><span aria-hidden="true">🪖</span> Rajasthan, India</span>
       </div>
       <div class="headline">I build <span aria-hidden="true">🤖</span> software in public.</div>
       <p class="sub">Most days I'm an officer in the Indian Army. Most nights I'm turning rough ideas into real software with a team of AI agents, figuring out the messy parts, and <u>sharing what works</u>.</p>
+      <div class="mascot" aria-hidden="true"><div class="bob">
+        <svg viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62 16 C68 4 82 0 88 6 C86 15 74 19 62 16 Z" fill="#7cb342" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M60 18 C86 13 101 36 99 68 C97 98 81 115 60 115 C39 115 23 98 21 68 C19 36 34 23 60 18 Z" fill="#ffd93b" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+          <circle cx="48" cy="52" r="3.4" fill="currentColor"/>
+          <circle cx="72" cy="52" r="3.4" fill="currentColor"/>
+          <path d="M50 62 Q60 73 70 62" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M46 40 L46 34 M78 38 L78 32" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+          <path d="M50 115 L47 128 M70 115 L73 128" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M40 130 C42 126 52 126 54 130 M66 130 C68 126 78 126 80 130" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M97 66 C108 62 114 54 108 47 C104 43 97 46 94 52" fill="#ffd93b" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M94 52 L94 44 C94 38 102 37 103 43 L104 50 C107 50 112 52 111 57 C110 62 105 65 99 66" fill="#ffd93b" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+        </svg>
+      </div></div>
     </div>
   </section>
 
   <section id="work">
     <div class="inner" style="position:relative">
       <h2 class="section">Work</h2>
-      <div style="height:14px"></div>
+      <div style="height:16px"></div>
       <div class="folder"><span aria-hidden="true">🗂️</span><span class="yr">2026</span></div>
       <a class="workrow" href="https://agent-jobs.pages.dev" target="_blank" rel="noopener">
         <span><span class="nm">AgentJobs</span><span class="ds">Free, no-login job board for AI agent engineering roles</span></span>
@@ -228,7 +278,7 @@ footer .mut{color:var(--muted);font-size:12px}
   <section id="socials">
     <div class="inner" style="position:relative">
       <h2 class="section">Socials</h2>
-      <div style="height:14px"></div>
+      <div style="height:16px"></div>
       <div class="socials">
         <a class="scell" href="https://github.com/asasingh112233-ui" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🐙</span><span><span class="lb">GitHub</span><br><span class="hd">asasingh112233-ui</span></span></a>
         <a class="scell" href="https://x.com/AIAgentUseCase" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">𝕏</span><span><span class="lb">X (Twitter)</span><br><span class="hd">@AIAgentUseCase</span></span></a>
@@ -243,7 +293,7 @@ footer .mut{color:var(--muted);font-size:12px}
   <section id="components">
     <div class="inner" style="position:relative">
       <h2 class="section">Components</h2>
-      <div style="height:14px"></div>
+      <div style="height:16px"></div>
       <div class="compgrid">
         <div class="ccard"><div class="hrow"><span class="em" aria-hidden="true">🧮</span><span class="nm">Status card</span><span class="new">Live</span></div><p>A nested card with status pills and an inline-labeled progress bar. Fed from real verification runs.</p></div>
         <div class="ccard"><div class="hrow"><span class="em" aria-hidden="true">🕹️</span><span class="nm">Press button</span><span class="new">New</span></div><p>A beveled button that flips from label to spinner to confirmation. Try it below.</p></div>
@@ -289,7 +339,7 @@ footer .mut{color:var(--muted);font-size:12px}
   <section id="stack">
     <div class="inner">
       <h2 class="section">Stack</h2>
-      <div style="height:10px"></div>
+      <div style="height:16px"></div>
       <div class="stackrow"><span class="n">01</span><span class="c">Language</span><span class="chips"><span class="chip">Python</span><span class="chip">HTML/CSS</span><span class="chip">jq</span></span></div>
       <div class="stackrow"><span class="n">02</span><span class="c">Ship</span><span class="chips"><span class="chip">GitHub</span><span class="chip">Cloudflare Pages</span><span class="chip">single-file apps</span></span></div>
       <div class="stackrow"><span class="n">03</span><span class="c">AI team</span><span class="chips"><span class="chip">Fo (Wajo)</span><span class="chip">MausBot</span><span class="chip">ChatGPT</span></span></div>
@@ -300,22 +350,29 @@ footer .mut{color:var(--muted);font-size:12px}
   <section>
     <div class="inner" style="position:relative">
       <h2 class="serif-h" id="greet">Hello there !</h2>
-      <div style="height:12px"></div>
+      <div style="height:16px"></div>
       <ul style="margin:0;padding-left:18px;display:grid;gap:10px">
         <li><b>I'm Ankush.</b> Officer in the Indian Army 🪖 by day, builder by night.</li>
         <li><b>I build with a team of AI agents 🤖.</b> They write the code, I set the direction, and I verify everything before it ships.</li>
         <li><b>Right now I'm shipping AgentJobs 🚀</b> — a free, no-login job board for AI agent engineering roles, verified daily.</li>
       </ul>
+      <div class="spark" style="right:34px;top:34px" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="spark" style="right:70px;top:88px" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2 L13.5 9.5 L21 12 L13.5 14.5 L12 22 L10.5 14.5 L3 12 L10.5 9.5 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
     </div>
   </section>
 
   <section id="insights">
     <div class="inner" style="position:relative">
       <h2 class="section">Insights</h2>
-      <div style="height:14px"></div>
+      <div style="height:16px"></div>
       <div class="ghchart">
-        <img src="https://ghchart.rshah.org/asasingh112233-ui" alt="GitHub contribution graph for asasingh112233-ui" loading="lazy">
-        <div class="legend"><span>Less</span><span class="sq" style="background:#e5e2dc"></span><span class="sq" style="background:#9ec48a"></span><span class="sq" style="background:#5f9e4a"></span><span class="sq" style="background:#2f6b31"></span><span>More</span></div>
+        <div class="gt">commit activity · last 52 weeks · straight from github</div>
+        <div class="ghgrid" id="ghgrid" aria-label="GitHub contribution activity, one tile per day"></div>
+        <div class="legend"><span>Less</span><span class="sq" style="background:var(--line2)"></span><span class="sq" style="background:color-mix(in srgb,var(--accent) 35%,transparent)"></span><span class="sq" style="background:color-mix(in srgb,var(--accent) 60%,transparent)"></span><span class="sq" style="background:color-mix(in srgb,var(--accent) 80%,transparent)"></span><span class="sq" style="background:var(--accent)"></span><span>More</span><span style="margin-left:auto">14 active days</span></div>
       </div>
     </div>
   </section>
@@ -341,7 +398,7 @@ footer .mut{color:var(--muted);font-size:12px}
 </div>
 
 <div class="anno a1" aria-hidden="true">one human,<br>three agents<span class="arr">↙</span></div>
-<div class="anno a2" aria-hidden="true">every green square<br>is a real commit<span class="arr">↙</span></div>
+<div class="anno a2" aria-hidden="true">every lit square<br>is a real commit day<span class="arr">↙</span></div>
 <div class="anno a3" aria-hidden="true">these all work.<br>steal them.<span class="arr">↖</span></div>
 <div class="anno a4" aria-hidden="true">10 things,<br>every morning<span class="arr">↗</span></div>
 </main>
@@ -369,7 +426,8 @@ document.getElementById('greet').textContent = h<12?'Good morning !':h<17?'Good 
     draw();
   }
   function density(i,j,t){
-    const u=i/cols, v=j/rows;
+    // two soft bands + fade near bottom, drifted by the cursor
+    const u=i/cols+mx*.07, v=j/rows+my*.07;
     let d=Math.sin(u*7+t)*.5+.5; d*=Math.sin(v*4-u*3+t*.7)*.5+.55;
     d*=1-Math.pow(v,2.2); d*=.55+.45*Math.sin(u*13+v*9+t*1.3);
     return d;
@@ -384,8 +442,8 @@ document.getElementById('greet').textContent = h<12?'Good morning !':h<17?'Good 
       if(d<0.42) continue;
       const k=rnd(i*911+j*37);
       let col;
-      if(k>.94) col=[230,126,60];
-      else if(k>.90) col=[92,160,255];
+      if(k>.94) col=[168,196,255];       // ember
+      else if(k>.90) col=[92,160,255];  // spark blue
       else { const m=d; col=[0,1,2].map(n=>Math.round(base[0][n]+(base[1][n]-base[0][n])*m)); }
       const fade=Math.min(1,(rows-j)/rows*2.2);
       x.globalAlpha=Math.min(1,d*.9)*Math.max(.15,fade);
@@ -395,7 +453,9 @@ document.getElementById('greet').textContent = h<12?'Good morning !':h<17?'Good 
     x.globalAlpha=1;
   }
   size(); addEventListener('resize',size);
-  let raf; const loop=()=>{draw();raf=requestAnimationFrame(loop)};
+  let raf, mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+  const loop=()=>{mx+=(tx-mx)*.05; my+=(ty-my)*.05; draw();raf=requestAnimationFrame(loop)};
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
 })();
 
@@ -417,9 +477,21 @@ cb.addEventListener('click',async()=>{
   setTimeout(()=>cb.textContent='copy',1200);
 });
 
+// native github activity grid (real data, fetched at build time)
+const GHS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3,0];
+(function(){
+  const g=document.getElementById('ghgrid'); if(!g) return;
+  const f=document.createDocumentFragment();
+  GHS.forEach(s=>{const i=document.createElement('i');i.dataset.s=s;f.appendChild(i)});
+  g.appendChild(f);
+})();
+
 // reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('section').forEach(s=>{s.classList.add('rv');io.observe(s)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');setTimeout(()=>{e.target.style.transitionDelay=''},750);io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('section').forEach(s=>{
+  const kids=[...s.querySelectorAll(':scope > .hero-canvas, :scope > .hero > *, :scope > .inner > *')];
+  kids.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i*70,420)+'ms';io.observe(el)});
+});
 </script>
 </body>
 </html>
