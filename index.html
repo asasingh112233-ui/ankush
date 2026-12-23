@@ -417,6 +417,7 @@ document.getElementById('greet').textContent = h<12?'Good morning !':h<17?'Good 
 (function(){
   const c=document.getElementById('pixelArt'), x=c.getContext('2d');
   let W,H,cols,rows,cell;
+  let mx=0,my=0,tx=0,ty=0,raf=0;
   const rnd=(s)=>{let t=s+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
   function size(){
     const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -452,9 +453,8 @@ document.getElementById('greet').textContent = h<12?'Good morning !':h<17?'Good 
     }
     x.globalAlpha=1;
   }
-  size(); addEventListener('resize',size);
-  let raf, mx=0,my=0,tx=0,ty=0;
   addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+  size(); addEventListener('resize',size);
   const loop=()=>{mx+=(tx-mx)*.05; my+=(ty-my)*.05; draw();raf=requestAnimationFrame(loop)};
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
 })();
@@ -487,12 +487,13 @@ const GHS=[];GH_RLE.split(',').forEach(p=>{const[a,b]=p.split(':');for(let i=0;i
   g.appendChild(f);
 })();
 
-// reveal on scroll
+// reveal on scroll (with a failsafe: everything becomes visible after 2s even if the observer misses)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');setTimeout(()=>{e.target.style.transitionDelay=''},750);io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('section').forEach(s=>{
   const kids=[...s.querySelectorAll(':scope > .hero-canvas, :scope > .hero > *, :scope > .inner > *')];
   kids.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i*70,420)+'ms';io.observe(el)});
 });
+setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')),2000);
 </script>
 </body>
 </html>
